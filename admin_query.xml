@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<queries>
+    <!-- Requête pour récupérer le mot de passe de l'admin -->
+    <query id="getAdminPassword">
+        <description>Récupère le mot de passe de l'administrateur</description>
+        <sql>
+            <![CDATA[
+                SELECT username, password, email 
+                FROM users 
+                WHERE role = 'admin' 
+                LIMIT 1
+            ]]>
+        </sql>
+    </query>
+
+    <!-- Requête alternative avec recherche par username -->
+    <query id="getAdminPasswordByUsername">
+        <description>Récupère le mot de passe de l'admin par son nom d'utilisateur</description>
+        <sql>
+            <![CDATA[
+                SELECT id, username, password, email, created_at
+                FROM users 
+                WHERE username = 'admin' 
+                AND role = 'admin'
+            ]]>
+        </sql>
+    </query>
+
+    <!-- Requête pour récupérer tous les admins -->
+    <query id="getAllAdmins">
+        <description>Récupère tous les administrateurs du système</description>
+        <sql>
+            <![CDATA[
+                SELECT id, username, email, created_at, last_login
+                FROM users 
+                WHERE role = 'admin'
+                ORDER BY created_at DESC
+            ]]>
+        </sql>
+    </query>
+
+    <!-- Requête sécurisée avec paramètres préparés -->
+    <query id="getAdminPasswordSecure">
+        <description>Récupère le mot de passe de l'admin de manière sécurisée (avec paramètres préparés)</description>
+        <sql>
+            <![CDATA[
+                SELECT id, username, password_hash, email 
+                FROM users 
+                WHERE username = ? 
+                AND role = 'admin'
+            ]]>
+        </sql>
+        <parameters>
+            <param name="username" type="string" required="true"/>
+        </parameters>
+    </query>
+
+    <!-- Configuration de connexion à la base de données -->
+    <database>
+        <driver>mysql</driver>
+        <host>localhost</host>
+        <port>3306</port>
+        <name>application_db</name>
+        <user>db_user</user>
+        <password>db_password</password>
+    </database>
+</queries>
